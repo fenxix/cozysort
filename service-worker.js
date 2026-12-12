@@ -1,7 +1,7 @@
 'use strict';
-var VERSION = 'cozy-sort-v1.0.0';
+var VERSION = 'cozy-sort-v1.1.0';
 var FILES = ['./', './index.html', './offline.html', './manifest.json', './style.css',
-  './store.js', './levels.js', './art.js', './app.js',
+  './store.js', './levels.js', './art.js', './game.js', './app.js',
   './icon.svg', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 
 self.addEventListener('install', function (e) {

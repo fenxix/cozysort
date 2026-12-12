@@ -75,3 +75,33 @@ h1 b{margin-left:6px;padding:2px 12px 5px;border-radius:16px;background:var(--mi
 #toast button{min-height:44px;padding:0 14px;border-radius:16px;background:var(--pink);color:var(--text);font-weight:800}
 @media (max-height:700px){.room{height:26vh}h1{font-size:34px}.big{min-height:68px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---- этап 2: игра ---- */
+.groom{position:relative;z-index:5;overflow:visible}
+.rbg{position:absolute;inset:0;border-radius:30px;overflow:hidden}
+#items{position:absolute;inset:0}
+.it{position:absolute;aspect-ratio:1;touch-action:none;cursor:grab;transition:filter .2s;filter:drop-shadow(0 4px 3px rgba(155,121,103,.35))}
+.it svg{pointer-events:none}
+.it.lock{cursor:not-allowed;filter:brightness(.82) saturate(.8) drop-shadow(0 3px 2px rgba(155,121,103,.3))}
+.it.drag{z-index:99!important;cursor:grabbing;filter:drop-shadow(0 12px 8px rgba(155,121,103,.4))}
+.it.tip{animation:glow 1s ease-in-out 2}
+.shake{animation:shake .35s}
+@keyframes shake{25%{translate:-6px 0}75%{translate:6px 0}}
+@keyframes glow{50%{filter:drop-shadow(0 0 12px #F2B24A) drop-shadow(0 0 4px #fff)}}
+@keyframes pop{50%{transform:scale(1.12)}}
+.bx{position:relative;transition:transform .15s}
+.bx.over{transform:scale(1.07)}
+.bx.tip svg{animation:glow 1s ease-in-out 2}
+.bx.bad svg{animation:shake .35s}
+.bx.pop svg{animation:pop .3s}
+.bx .lid{transform-box:fill-box;transform-origin:left bottom;transform:translateY(-5px) rotate(-4deg);transition:transform .3s}
+.bx.done .lid{transform:none}
+.bx .chk{position:absolute;top:0;right:6%;width:28px;height:28px;border-radius:50%;background:#9ED2AB;color:#fff;display:none;place-items:center;z-index:1;box-shadow:0 2px 4px rgba(0,0,0,.18)}
+.bx .chk .ic{width:18px;height:18px}
+.bx.done .chk{display:grid}
+.bx .cnt{font-size:12px;color:var(--brown);opacity:.85}
+.nxt{min-height:60px;font-size:20px;background:linear-gradient(180deg,#FCE0E8,var(--pink) 55%,#EDB2C4);color:#6A3E4C}
+.wstars .stars{justify-content:center;gap:6px}
+.wstars .st .ic{width:52px;height:52px}
+.wstars .st.f{animation:pop .5s both}
+.wstars .st:nth-child(2){animation-delay:.15s}.wstars .st:nth-child(3){animation-delay:.3s}

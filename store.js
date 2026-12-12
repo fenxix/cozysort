@@ -5,7 +5,7 @@
   var KEY = 'cozysort.v1';
   var DEFAULTS = { music: true, sound: true, vibe: true, unlocked: 1, stars: {} };
 
-  CS.VERSION = '1.0.0';
+  CS.VERSION = '1.1.0';
   CS.store = {
     s: null,
     load: function () {

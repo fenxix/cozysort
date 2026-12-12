@@ -49,15 +49,18 @@
       $('levels').innerHTML = h + '</div>';
     },
     game: function () {
-      var n = L.items(lvl), b = '';
-      BOXES.forEach(function (x) { b += '<div class="bx">' + CS.art.box(x[0], x[1], x[2]) + '<span>' + x[3] + '</span></div>'; });
+      var b = '';
+      BOXES.forEach(function (x, i) {
+        b += '<div class="bx" data-cat="' + i + '"><span class="chk">' + ic('check') + '</span>' + CS.art.box(x[0], x[1], x[2]) + '<span>' + x[3] + '</span><span class="cnt"></span></div>';
+      });
       $('game').innerHTML =
         topbar('levels', 'Уровень ' + lvl) +
-        '<div class="prog2"><div class="bar"><i style="--p:0%"></i></div><span>0 / ' + n + '</span></div>' +
-        '<div class="groom">' + CS.art.gameRoom() + '</div>' +
+        '<div class="prog2"><div class="bar"><i id="gp" style="--p:0%"></i></div><span id="gc">0 / ' + L.items(lvl) + '</span></div>' +
+        '<div class="groom"><div class="rbg">' + CS.art.gameRoom() + '</div><div id="items"></div></div>' +
         '<div class="boxes">' + b + '</div>' +
         '<div class="dock"><button class="btn hint" data-act="hint">' + ic('bulb') + '<span>Подсказка</span></button>' +
-        '<button class="btn" data-act="demo">' + ic('check') + '<span>Демо: пройти</span></button></div>';
+        '<button class="btn" data-act="restart">' + ic('redo') + '<span>Заново</span></button></div>';
+      CS.game.mount($('game'), lvl, { toast: toast, win: onWin });
     },
     settings: function () {
       var vOk = !!navigator.vibrate;
@@ -78,15 +81,24 @@
     cur = name; R[name](); $(name).scrollTop = 0;
     if (push !== false && name !== 'menu') history.pushState(null, '');
   }
+  function onWin(st, mistakes) {
+    var m = $('modal');
+    L.complete(lvl, st);
+    m.dataset.d = '';
+    m.innerHTML = '<div class="dlg"><h3>Комната убрана!</h3><div class="wstars">' + stars(st) + '</div><p>' + (mistakes ? 'Ошибок: ' + mistakes : 'Без единой ошибки!') + '</p>' +
+      (lvl < T ? '<button class="btn nxt" data-act="next">Следующий уровень</button>' : '') + '<button class="btn" data-act="tolevels">К уровням</button></div>';
+    m.classList.add('on');
+    if (S.s.vibe && navigator.vibrate) navigator.vibrate([20, 40, 20]);
+  }
   function modal(open) {
     var m = $('modal');
-    if (open) m.innerHTML = '<div class="dlg"><h3>Сбросить прогресс?</h3><p>Пройденные уровни и звёзды будут удалены. Настройки останутся.</p><button class="btn" data-act="cancel">Отмена</button><button class="btn reset" data-act="reset">Сбросить</button></div>';
+    if (open) { m.dataset.d = '1'; m.innerHTML = '<div class="dlg"><h3>Сбросить прогресс?</h3><p>Пройденные уровни и звёзды будут удалены. Настройки останутся.</p><button class="btn" data-act="cancel">Отмена</button><button class="btn reset" data-act="reset">Сбросить</button></div>'; }
     m.classList.toggle('on', !!open);
   }
 
   document.addEventListener('click', function (e) {
     var el = e.target.closest('[data-go],[data-lv],[data-sw],[data-act]');
-    if (!el) { if (e.target.id === 'modal') modal(false); return; }
+    if (!el) { if (e.target.id === 'modal' && $('modal').dataset.d) modal(false); return; }
     var d = el.dataset;
     vib();
     if (d.go) {
@@ -100,8 +112,10 @@
       if (d.sw === 'vibe' && !navigator.vibrate) return;
       S.set(d.sw, !S.s[d.sw]); R.settings();
       if (d.sw === 'vibe' && S.s.vibe && navigator.vibrate) navigator.vibrate(30);
-    } else if (d.act === 'hint') toast('Подсказки появятся на следующем этапе.');
-    else if (d.act === 'demo') { L.complete(lvl, ((lvl * 7) % 3) + 1); toast('Уровень ' + lvl + ' пройден (демо)'); show('levels'); }
+    } else if (d.act === 'hint') CS.game.hint();
+    else if (d.act === 'restart') R.game();
+    else if (d.act === 'next') { modal(false); lvl = Math.min(lvl + 1, T); R.game(); }
+    else if (d.act === 'tolevels') { modal(false); show('levels'); }
     else if (d.act === 'ask-reset') modal(true);
     else if (d.act === 'cancel') modal(false);
     else if (d.act === 'reset') { S.resetProgress(); modal(false); toast('Прогресс сброшен'); }

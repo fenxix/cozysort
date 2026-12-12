@@ -1,11 +1,11 @@
-# Cozy Sort — этап 1 (фундамент)
+# Cozy Sort — этап 2 (механика сортировки)
 
 PWA на HTML/CSS/vanilla JS. Без библиотек, CDN, рекламы и покупок. После первой загрузки работает офлайн.
 
 ## Файлы (все лежат в одной папке, без подпапок)
 - index.html — каркас
 - style.css — оформление
-- store.js, levels.js, art.js, app.js — код игры
+- store.js, levels.js, art.js, game.js, app.js — код игры (game.js — механика сортировки)
 - manifest.json, service-worker.js, offline.html — PWA
 - icon.svg, icon-192.png, icon-512.png, icon-maskable-512.png — иконки
 
@@ -23,4 +23,4 @@ Service Worker работает только по http://localhost или https.
 4. Открой ссылку в Chrome на Android → меню ⋮ → «Установить приложение».
 
 ## Обновление версии
-Измени VERSION в service-worker.js (например cozy-sort-v1.0.1) и CS.VERSION в js/store.js. У игроков появится плашка «Доступна новая версия».
+Измени VERSION в service-worker.js (например cozy-sort-v1.1.1) и CS.VERSION в store.js. У игроков появится плашка «Доступна новая версия».
