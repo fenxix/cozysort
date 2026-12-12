@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cozy Sort</title>
+<meta name="theme-color" content="#FFF4E8">
+<meta name="description" content="Cozy Sort — уютная головоломка про сортировку предметов по коробкам">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <section id="menu" class="screen on" aria-label="Главное меню"></section>
+  <section id="levels" class="screen" aria-label="Выбор уровней"></section>
+  <section id="game" class="screen" aria-label="Игра"></section>
+  <section id="settings" class="screen" aria-label="Настройки"></section>
+</main>
+<div id="modal" role="dialog" aria-modal="true"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript>Для игры нужен включённый JavaScript.</noscript>
+<script src="store.js"></script>
+<script src="levels.js"></script>
+<script src="art.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
